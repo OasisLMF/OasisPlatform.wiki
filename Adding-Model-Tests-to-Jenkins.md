@@ -41,7 +41,7 @@ For example if we set `TEST_MODEL=my_model` then we need to define the following
 #### Model parameters 
 
 Models in the Oasis API are held under the [/{version}​/models​/{id}​/](http://api.oasislmfdev.org/swagger/#/models/models_create) section where `{id}` is an integer reference. 
-Each model is uniquely by a unique triple of:
+Each model is uniquely identified using a triple of:
 ```
 {
   "supplier_id": "string",
