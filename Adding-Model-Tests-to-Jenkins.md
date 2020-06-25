@@ -106,12 +106,14 @@ EXPECTED_OUTPUT_DIR=./path_to/expected
 So we need to create the directory `OasisPiWind/tests/path_to/expected` Under this are sub-directory, one per test, which holds the generated inputs files and results for verification. These take the form of
 
 > **OasisPiWind/tests/path_to/expected/<test_name>/input** - for the generated oasis files 
-Example [OasisPiWind/tests/ci/expected/control_set/input/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests/ci/expected/control_set/input)
 
 > **OasisPiWind/tests/path_to/expected/<test_name>/output** - for the ktools output files 
-Example [OasisPiWind/tests/ci/expected/control_set/output/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests/ci/expected/control_set/output)
 
+**Example: `control_set`**
+* [OasisPiWind/tests/ci/expected/control_set/output/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests/ci/expected/control_set/output)
+* [OasisPiWind/tests/ci/expected/control_set/input/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests/ci/expected/control_set/input)
 
+The model needs to be run with either the MDK or API and these sets of files created for the`new_test` example. Note however that these are optional and if a test case is missing the expected output directories the files verification step will be skipped in CI. 
 
 
 
