@@ -62,7 +62,7 @@ EXPECTED_OUTPUT_DIR=ci/expected            # Location of directory holding expec
 ```
 
 
-### Adding a new test case
+## Adding a new test case
 Each test sub-section `[<MODEL>.<TEST_NAME>]` has 5 variables which hold relative paths to test input files. 
 The `LOC_FILE` and `SETTINGS_RUN` files are required, while `ACC_FILE`, `INF_FILE` and `SCP_FILE` are optional depending on if the test analysis requires insured loss or reinsurance. 
 
