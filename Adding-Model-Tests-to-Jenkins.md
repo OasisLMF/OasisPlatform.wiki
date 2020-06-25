@@ -63,8 +63,7 @@ EXPECTED_OUTPUT_DIR=ci/expected            # Location of directory holding expec
 
 
 ## Adding a new test case
-Each test sub-section `[<MODEL>.<TEST_NAME>]` has 5 variables which hold relative paths to test input files. 
-The `LOC_FILE` and `SETTINGS_RUN` files are required, while `ACC_FILE`, `INF_FILE` and `SCP_FILE` are optional depending on if the test analysis requires insured loss or reinsurance. 
+Each test sub-section `[<MODEL>.<TEST_NAME>]` has 5 variables which hold relative paths to test input files. One analyses settings for the run, and 4 OED input files. The `LOC_FILE` and `SETTINGS_RUN` files are required, while `ACC_FILE`, `INF_FILE` and `SCP_FILE` are optional depending on if the test analysis requires insured loss or reinsurance. 
 
 lets assume we want to add a test called `new_test`.
 
@@ -77,19 +76,42 @@ EXPECTED_OUTPUT_DIR=./path_to/expected
 ```
 
 2. Create the test sub-section in the [tests/test-config.ini](https://github.com/OasisLMF/OasisPiWind/blob/master/tests/test-config.ini) file.  
-
+```
 [my_model.new_test]
 SETTINGS_RUN=./path_to/analysis_settings.json
-LOC_FILE=./path_to/OED_Location_file.csv
-ACC_FILE=./path_to/OED_Account_file.csv
-INF_FILE=./path_to/OED_ReinsInfo_file.csv
-SCP_FILE=./path_to/OED_ReinsScope_file.csv
+LOC_FILE=./path_to/Location_file.csv
+ACC_FILE=./path_to/Account_file.csv
+INF_FILE=./path_to/ReinsInfo_file.csv
+SCP_FILE=./path_to/ReinsScope_file.csv
 ```
 
-3. Add the new input files to the model's repository. Since all file paths are relative to the **test-config.ini** file location, if these need adding to the PiWind repo then we need to create a directory called `path_to` under [OasisPiWind/tests/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests)
+3. Add the new input files to the model's repository. Since all file paths are relative to the **test-config.ini** file location, if these need adding to the PiWind repo then we need to create a directory called `path_to` under [OasisPiWind/tests/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests) and add the following files for testing to the PiWind repostiory. 
+
+```
+OasisPiWind/tests/path_to/analysis_settings.json
+OasisPiWind/tests/path_to/Location_file.csv
+OasisPiWind/tests/path_to/Account_file.csv
+OasisPiWind/tests/path_to/ReinsInfo_file.csv
+OasisPiWind/tests/path_to/ReinsScope_file.csv
+```
 
 
-### Adding expected results 
+4. Adding expected results, in the `my_model` parameters section, we've set `EXPECTED_OUTPUT_DIR` to:
+```
+[my_model]
+  ...
+EXPECTED_OUTPUT_DIR=./path_to/expected
+```
+
+So we need to create the directory `OasisPiWind/tests/path_to/expected` Under this are sub-directory, one per test, which holds the generated inputs files and results for verification. These take the form of
+
+> **OasisPiWind/tests/path_to/expected/<test_name>/input** - for the generated oasis files 
+Example [OasisPiWind/tests/ci/expected/control_set/input/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests/ci/expected/control_set/input)
+
+> **OasisPiWind/tests/path_to/expected/<test_name>/output** - for the ktools output files 
+Example [OasisPiWind/tests/ci/expected/control_set/output/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests/ci/expected/control_set/output)
+
+
 
 
 
