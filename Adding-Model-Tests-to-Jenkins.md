@@ -67,7 +67,7 @@ Each test sub-section `[<MODEL>.<TEST_NAME>]` has 5 variables which hold relativ
 
 lets assume we want to add a test called `new_test`.
 
-1. Add the test name to the `RUN_TEST_CASES` section under `my_model` if we want it to be tested by default. Note that this is a space delimited string, so spaces in the test name will cause problems. 
+1. Add the test name to the `RUN_TEST_CASES` section under `my_model` if we want it to be tested by default. Note that this is a space delimited string. 
 ```
 [my_model]
   ...
