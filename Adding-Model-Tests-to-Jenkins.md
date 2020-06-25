@@ -49,7 +49,7 @@ Each model is uniquely identified using a triple of:
   "version_id": "string"
 }
 ``` 
-So the test script needs to know these three values to match the model under test to a running worker container. 
+The test script needs to know these three values to match the model under test to a running worker container. 
 These are set in the [jenkins groovy](https://github.com/OasisLMF/OasisPiWind/blob/master/jenkins/piwind.groovy#L71-L74) file and needs to match otherwise the test will timeout and fail.
 
 ```
