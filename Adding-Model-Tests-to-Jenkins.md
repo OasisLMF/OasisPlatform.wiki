@@ -85,7 +85,7 @@ INF_FILE=./path_to/ReinsInfo_file.csv
 SCP_FILE=./path_to/ReinsScope_file.csv
 ```
 
-3. Add the new input files to the model's repository. Since all file paths are relative to the **test-config.ini** file location, if these need adding to the PiWind repo then we need to create a directory called `path_to` under [OasisPiWind/tests/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests) and add the following files for testing to the PiWind repostiory. 
+3. Add the new input files to the model's repository. All file paths are relative to the **test-config.ini** file location, so we need to create a directory called `path_to` under [OasisPiWind/tests/](https://github.com/OasisLMF/OasisPiWind/tree/master/tests) and add the following files. 
 
 ```
 OasisPiWind/tests/path_to/analysis_settings.json
@@ -103,7 +103,7 @@ OasisPiWind/tests/path_to/ReinsScope_file.csv
 EXPECTED_OUTPUT_DIR=./path_to/expected
 ```
 
-So we need to create the directory `OasisPiWind/tests/path_to/expected` Under this are sub-directory, one per test, which holds the generated inputs files and results for verification. These take the form of
+Create the directory `OasisPiWind/tests/path_to/expected`. Under this are directories which match to a test name, these hold the generated inputs files and results for verification. 
 
 > **OasisPiWind/tests/path_to/expected/<test_name>/input** - for the generated oasis files 
 
