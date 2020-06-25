@@ -10,7 +10,7 @@ Tests are run on docker-compose of the full running platform using the test scri
 All available test case is set in a `config.ini` file stored within the model repository, for PiWind this is [tests/test-config.ini](https://github.com/OasisLMF/OasisPiWind/blob/master/tests/test-config.ini).
 
 #### Default section
-In general, this section should not need to be edited, with the exception of `TEST_MODEL` which selects which model section to pickup settings and tests cases from. 
+In general, this section should not need to be edited, with the possible exception of `TEST_MODEL` which selects which model section to pickup settings and tests cases from. 
 ```
 [default]
 TEST_OUTPUT_DIR=output    # Sets the download path for fetching output TAR files (relative to the conf.ini location)
